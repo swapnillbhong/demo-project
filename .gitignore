@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# IntelliJ
+.idea/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log/
+
+# Mac
+.DS_Store
