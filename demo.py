@@ -1,29 +1,27 @@
 
 from pyspark.sql import SparkSession
 
-# Create Spark Session
 spark = SparkSession.builder \
-    .appName("MyFirstSparkProject") \
+    .appName("M4_Spark_Test") \
     .master("local[*]") \
     .getOrCreate()
 
-# Print Spark version
-print("Spark Version:", spark.version)
-#=============================(Write the code below )============================================================================================
-# Create sample data
+spark.sparkContext.setLogLevel("ERROR")
+
+print(" ")
+
+##################### start your code from below this line ##############################
+
 data = [
-    (1, "Swapnil", 25000),
-    (2, "Rahul", 30000),
-    (3, "Amit", 35000)
+    (1, "Swapnil", "Data Engineer"),
+    (2, "Rahul", "Developer"),
+    (3, "Amit", "Analyst")
 ]
 
-columns = ["ID", "Name", "Salary"]
+df = spark.createDataFrame(
+    data,
+    ["id", "name", "role"]
+)
 
-# Create DataFrame
-df = spark.createDataFrame(data, columns)
-
-# Display data
 df.show()
 
-# Stop Spark
-spark.stop()
